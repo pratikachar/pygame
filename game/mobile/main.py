@@ -96,6 +96,14 @@ async def main(page: ft.Page) -> None:
     }
 
     root = ft.Column(controls=[], scroll=ft.ScrollMode.AUTO, expand=True, spacing=10)
+    safe_root = ft.SafeArea(
+        content=ft.Container(
+            content=root,
+            padding=ft.Padding.only(top=24, left=16, right=16, bottom=16),
+            expand=True,
+        ),
+        minimum_padding=ft.Padding.only(top=8),
+    )
 
     def colors():
         return THEME_COLORS.get(save.get("theme"), THEME_COLORS["Neon"])
@@ -254,7 +262,7 @@ async def main(page: ft.Page) -> None:
 
     # ---------------- run ----------------
 
-    def start_run(e=None) -> None:
+    async def start_run(e=None) -> None:
         save["runs"] += 1
         state["run"] = {
             "level": 1,
@@ -276,7 +284,7 @@ async def main(page: ft.Page) -> None:
         }
         state["message"] = ""
         new_round()
-        go("run")
+        await go("run")
 
     def new_round() -> None:
         r = state["run"]
@@ -944,7 +952,7 @@ async def main(page: ft.Page) -> None:
     touch_login()
     ensure_daily()
     await persist()
-    page.add(root)
+    page.add(safe_root)
     await render()
 
 

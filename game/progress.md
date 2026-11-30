@@ -52,10 +52,14 @@ can be added at the root later.
 - [x] Mobile save uses Flet `SharedPreferences`; no user-managed file on the phone
 - [x] Mobile daily challenge stops after a failed attempt and offers a gem retry
 - [x] Mobile guess field submits with the keyboard Enter key
+- [x] Mobile UI wrapped in a safe area with top padding so it clears the status bar
+- [x] Endless-run button fixed: async handler now awaits navigation (verified in Flet preview)
+- [x] APK version bumped to 2.0.1 / build 2 so it installs over the tested build
 - [x] `mobile_build/` staging folder ignored by Git
 - [x] APK CI workflow stored as a game-only template so the tracked tree stays game-only
 - [x] Android APK built via GitHub Actions (Ubuntu): arm64-v8a, 26.2 MB
 - [x] APK checksum recorded in `NumberRush.sha256`
+- [ ] Rebuild APK as 2.0.1 / build 2 with safe-area spacing and endless-run fix
 
 ## Verified
 
@@ -79,6 +83,9 @@ can be added at the root later.
 - CI split-ABI build produced `NumberRush.apk` (26.2 MB, `lib/arm64-v8a` only)
 - SHA256: `c22dcc5d17de93c99eb0b4e5aca35fa7474b1ef546c30a1bad59038a0c3eea9e`
 - GitHub tree checked after push: 11 blobs, all under `game/`; remote APK is 27,502,375 bytes
+- Flet web preview reproduced the dead PLAY button (`go("run")` coroutine never awaited)
+- After the async fix, the preview PLAY tap opened the keypad with no console errors
+- First menu button now starts at y=188 in the preview, confirming top safe-area padding
 
 ## Known limitations
 
