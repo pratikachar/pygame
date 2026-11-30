@@ -47,7 +47,7 @@ On Windows, Flutter may require symlink support (Developer Mode). A ready-to-cop
 template is in `ci/build-apk.yml` if you prefer building on Ubuntu.
 
 The included `NumberRush.apk` is the arm64-v8a build (most phones from 2017 onward),
-version 2.0.1. Verify a downloaded copy with `Get-FileHash NumberRush.apk -Algorithm
+version 2.0.2. Verify a downloaded copy with `Get-FileHash NumberRush.apk -Algorithm
 SHA256`; the expected value is in `NumberRush.sha256`.
 
 ## Controls

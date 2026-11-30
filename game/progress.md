@@ -53,6 +53,7 @@ can be added at the root later.
 - [x] Mobile daily challenge stops after a failed attempt and offers a gem retry
 - [x] Mobile guess field submits with the keyboard Enter key
 - [x] Mobile UI wrapped in a safe area with top padding so it clears the status bar
+- [x] Bottom safe area + scroll spacer added so bottom buttons clear the Android nav strip
 - [x] Endless-run button fixed: async handler now awaits navigation (verified in Flet preview)
 - [x] APK version bumped to 2.0.1 / build 2 so it installs over the tested build
 - [x] `mobile_build/` staging folder ignored by Git
@@ -60,6 +61,7 @@ can be added at the root later.
 - [x] Android APK built via GitHub Actions (Ubuntu): arm64-v8a, 26.2 MB
 - [x] APK checksum recorded in `NumberRush.sha256`
 - [x] Rebuilt APK as 2.0.1 (versionCode 2002) with safe-area spacing and endless-run fix
+- [ ] Rebuild APK as 2.0.2 (versionCode 2003) with bottom nav-strip clearance
 
 ## Verified
 

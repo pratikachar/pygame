@@ -99,10 +99,11 @@ async def main(page: ft.Page) -> None:
     safe_root = ft.SafeArea(
         content=ft.Container(
             content=root,
-            padding=ft.Padding.only(top=24, left=16, right=16, bottom=16),
+            padding=ft.Padding.only(top=24, left=16, right=16, bottom=40),
             expand=True,
         ),
-        minimum_padding=ft.Padding.only(top=8),
+        minimum_padding=ft.Padding.only(top=8, bottom=24),
+        maintain_bottom_view_padding=True,
     )
 
     def colors():
@@ -244,7 +245,8 @@ async def main(page: ft.Page) -> None:
             controls.extend(reset_controls(accent))
 
         controls.append(label("", DIM, 4))
-        controls.append(label("v2.0 · offline · progress saved on this device", DIM, 11))
+        controls.append(label("v2.0.2 · offline · progress saved on this device", DIM, 11))
+        controls.append(ft.Container(height=32))  # clears the Android navigation strip
         root.controls = controls
         page.update()
 
