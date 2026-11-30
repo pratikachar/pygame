@@ -48,7 +48,9 @@ folder so more game folders can be added at the root later.
 - [x] Flet mobile UI authored: menu, run, keypad, hints, daily, shop, stats, reset
 - [x] Mobile save uses Flet `SharedPreferences`; no user-managed file on the phone
 - [x] `mobile_build/` staging folder ignored by Git
-- [ ] Android APK build (local Windows build blocked by Flutter symlink requirement)
+- [ ] Android APK build (local Windows build blocked by Flutter symlink requirement;
+  CI produced a 138 MB universal APK, rebuilding with split ABIs to get under GitHub's
+  100 MB file limit)
 
 ## Verified
 

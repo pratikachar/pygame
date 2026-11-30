@@ -55,6 +55,8 @@ def main() -> None:
         "--bundle-id", "com.pratikachar.numberrush",
         "--build-version", "2.0.0",
         "--build-number", "1",
+        "--split-per-abi",
+        "--android-legacy-packaging",
         "--output", str(OUTPUT),
         "--yes",
         "--no-rich-output",
@@ -66,9 +68,11 @@ def main() -> None:
     apks = sorted(OUTPUT.rglob("*.apk"))
     if not apks:
         raise SystemExit(f"Build finished but no APK found in {OUTPUT}")
-    shutil.copy2(apks[0], APK)
+    chosen = next((p for p in apks if "arm64" in p.name.lower()), apks[0])
+    shutil.copy2(chosen, APK)
     print()
     print(f"Done: {APK}")
+    print(f"Source artifact: {chosen.name}")
     print(f"Size: {APK.stat().st_size / 1024 / 1024:.1f} MB")
     print("Share this APK. Progress is stored inside the app on each device.")
 
