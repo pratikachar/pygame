@@ -6,14 +6,17 @@ Last updated: 2026-11-30
 
 The upgraded game is complete and tested. `game.py` is the entire game; `README.md`
 covers play, monetisation, and tuning. No external dependencies. A standalone Windows
-`NumberRush.exe` is included. The repository keeps all tracked files inside this
-`game/` folder so more game folders can be added at the root later.
+`NumberRush.exe` is included. A Flet-based mobile UI has been added and the Android APK
+build is being produced. The repository keeps all tracked files inside this `game/`
+folder so more game folders can be added at the root later.
 
 ## Files
 
 - `game.py` — full game (config, UI, save, rules, run loop, daily, shop, stats, demo, tests)
 - `build_exe.py` — rebuilds the standalone Windows executable with PyInstaller
 - `NumberRush.exe` — shareable one-file build; no Python needed on the player's PC
+- `mobile/main.py` — Flet mobile UI, reuses rules from `game.py`
+- `build_apk.py` — stages sources and builds the Android APK with Flet
 - `README.md` — how to run, retention/monetisation notes, tuning guide
 - `progress.md` — this progress log
 - `.gitignore` — ignores runtime save, backups, build artifacts, caches, virtualenvs
@@ -42,6 +45,10 @@ covers play, monetisation, and tuning. No external dependencies. A standalone Wi
 - [x] Frozen-aware save path: beside `game.py` in source mode, beside `NumberRush.exe` in builds
 - [x] PyInstaller one-file Windows build (`build_exe.py` -> `NumberRush.exe`)
 - [x] Build artifacts (`build/`, `*.spec`, `__pycache__`) ignored by Git
+- [x] Flet mobile UI authored: menu, run, keypad, hints, daily, shop, stats, reset
+- [x] Mobile save uses Flet `SharedPreferences`; no user-managed file on the phone
+- [x] `mobile_build/` staging folder ignored by Git
+- [ ] Android APK build (local Windows build blocked by Flutter symlink requirement)
 
 ## Verified
 
@@ -59,6 +66,9 @@ covers play, monetisation, and tuning. No external dependencies. A standalone Wi
 - `NumberRush.exe --selftest` — 1,176 checks passed
 - Exe menu quit and factory reset tested from a temp folder: save and backup were
   created beside the exe, and the live `game/number_rush_save.json` was untouched
+- `python -m py_compile mobile/main.py build_apk.py game.py` — OK
+- Local Flet APK build reached Flutter build but stopped on Windows symlink/Developer
+  Mode requirement; using GitHub Actions (Ubuntu) to produce the APK instead
 
 ## Known limitations
 
@@ -70,13 +80,14 @@ covers play, monetisation, and tuning. No external dependencies. A standalone Wi
 
 ## Next steps (ordered)
 
-1. Code-sign `NumberRush.exe` with an Authenticode certificate to avoid Windows
+1. Finish the APK build and place `NumberRush.apk` in this folder.
+2. Code-sign `NumberRush.exe` with an Authenticode certificate to avoid Windows
    SmartScreen/antivirus warnings when sharing.
-2. Decide target platform (desktop Python vs web vs mobile wrapper) and wire a real
+3. Decide target platform (desktop Python vs web vs mobile wrapper) and wire a real
    server-verified payment provider; set `DEMO_PAYMENTS = False`.
-3. Add telemetry for funnel: run start, level reached, revive prompt shown/accepted,
+4. Add telemetry for funnel: run start, level reached, revive prompt shown/accepted,
    shop view, purchase. Use it to tune prices and difficulty.
-4. Add cloud save + global daily leaderboard (requires backend).
-5. Add a weekly challenge or seasonal badge set for longer retention.
-6. Optional: sound effects and richer animations for desktop builds.
-7. Playtest difficulty/economy with 5-10 users; tune `level_config()` and coin rates.
+5. Add cloud save + global daily leaderboard (requires backend).
+6. Add a weekly challenge or seasonal badge set for longer retention.
+7. Optional: sound effects and richer animations for desktop builds.
+8. Playtest difficulty/economy with 5-10 users; tune `level_config()` and coin rates.

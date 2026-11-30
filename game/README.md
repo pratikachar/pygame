@@ -29,6 +29,21 @@ This creates `NumberRush.exe` in this folder. Share that single file; on first r
 creates `number_rush_save.json` beside itself. Rebuild after changing `game.py`.
 The source stays dependency-free; PyInstaller is only needed to make the executable.
 
+## Android APK
+
+Build a shareable APK with the Flet mobile UI:
+
+```powershell
+python -m pip install flet
+python build_apk.py
+```
+
+This creates `NumberRush.apk` in this folder and stages sources under `mobile_build/`.
+The mobile UI source is `mobile/main.py`; it reuses the rules from `game.py`.
+Progress is stored inside the app's private storage on the phone — users do not need
+to manage a save file. Java 17 and the Android SDK are required by the Flutter build;
+Flet will prompt to install missing pieces. Rebuild after changing game rules or UI.
+
 ## Controls
 
 Inside a run or the daily challenge:

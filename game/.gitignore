@@ -1,5 +1,6 @@
 __pycache__/
 build/
+mobile_build/
 *.spec
 *.py[cod]
 number_rush_save.json
