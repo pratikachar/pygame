@@ -50,6 +50,11 @@ The included `NumberRush.apk` is the arm64-v8a build (most phones from 2017 onwa
 version 2.0.2. Verify a downloaded copy with `Get-FileHash NumberRush.apk -Algorithm
 SHA256`; the expected value is in `NumberRush.sha256`.
 
+CI builds currently use a fresh Android debug signing key each run, so the signing
+certificate changes between APK versions. Uninstall the old app before installing a new
+build; app-private progress will be removed. Configure a fixed release keystore before
+publishing to players who need upgrades without reinstalling.
+
 ## Controls
 
 Inside a run or the daily challenge:

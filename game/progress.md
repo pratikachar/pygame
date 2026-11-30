@@ -55,7 +55,7 @@ can be added at the root later.
 - [x] Mobile UI wrapped in a safe area with top padding so it clears the status bar
 - [x] Bottom safe area + scroll spacer added so bottom buttons clear the Android nav strip
 - [x] Endless-run button fixed: async handler now awaits navigation (verified in Flet preview)
-- [x] APK version bumped to 2.0.1 / build 2 so it installs over the tested build
+- [x] APK version bumped so Android sees a newer build; signing key still changes per CI run
 - [x] `mobile_build/` staging folder ignored by Git
 - [x] APK CI workflow stored as a game-only template so the tracked tree stays game-only
 - [x] Android APK built via GitHub Actions (Ubuntu): arm64-v8a, 26.2 MB
@@ -99,13 +99,15 @@ can be added at the root later.
   leaderboard.
 - No analytics/remote config; balance changes are code constants.
 - Windows-first presentation. ANSI/UTF-8 are auto-enabled, with `--ascii` fallback.
+- CI APKs use a new debug signing key each run, so a version upgrade requires uninstalling
+  the old app and loses app-private progress until a fixed release keystore is configured.
 
 ## Next steps (ordered)
 
-1. Share `NumberRush.exe` and `NumberRush.apk`; both are ready to install.
-2. Code-sign `NumberRush.exe` with an Authenticode certificate to avoid Windows
+1. Share `NumberRush.exe` and `NumberRush.apk`; uninstall the old APK first.
+2. Configure a fixed APK release keystore so upgrades keep data and avoid signer warnings.
+3. Code-sign `NumberRush.exe` with an Authenticode certificate to avoid Windows
    SmartScreen/antivirus warnings when sharing.
-3. Add a release signing key for the APK so installs avoid unknown-signer warnings.
 4. Decide target platform and wire a real server-verified payment provider; set
    `DEMO_PAYMENTS = False`.
 5. Add telemetry for funnel: run start, level reached, revive prompt shown/accepted,
