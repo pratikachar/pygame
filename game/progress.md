@@ -54,6 +54,8 @@ can be added at the root later.
 - [x] Mobile guess field submits with the keyboard Enter key
 - [x] Mobile UI wrapped in a safe area with top padding so it clears the status bar
 - [x] Bottom safe area + scroll spacer added so bottom buttons clear the Android nav strip
+- [x] Replaced non-scrolling nested Column/Container with an expanding ListView viewport
+      so every screen genuinely scrolls and the last button clears the nav strip
 - [x] Endless-run button fixed: async handler now awaits navigation (verified in Flet preview)
 - [x] APK version bumped so Android sees a newer build; signing key still changes per CI run
 - [x] `mobile_build/` staging folder ignored by Git
@@ -62,6 +64,7 @@ can be added at the root later.
 - [x] APK checksum recorded in `NumberRush.sha256`
 - [x] Rebuilt APK as 2.0.1 (versionCode 2002) with safe-area spacing and endless-run fix
 - [x] Rebuilt APK as 2.0.2 (versionCode 2003) with bottom nav-strip clearance
+- [ ] Rebuild APK as 2.0.3 (versionCode 2004) with a real ListView scroll viewport
 
 ## Verified
 
@@ -91,6 +94,8 @@ can be added at the root later.
 - After the async fix, the preview PLAY tap opened the keypad with no console errors
 - First menu button now starts at y=188 in the preview, confirming top safe-area padding
 - Bottom navigation fix previewed: BACK button tapped and returned to menu with no errors
+- ListView fix previewed: PLAY opens run screen; scrolling moves SAVE & MENU from y=714 to
+  y=517 and the button taps back to the menu with no console errors
 
 ## Known limitations
 

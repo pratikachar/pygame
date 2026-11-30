@@ -95,13 +95,19 @@ async def main(page: ft.Page) -> None:
         "guess_input": None,
     }
 
-    root = ft.Column(controls=[], scroll=ft.ScrollMode.AUTO, expand=True, spacing=10)
+    # ListView owns a bounded scroll viewport, so the last button can always be
+    # scrolled clear of the Android navigation strip. A Column inside a
+    # non-expanding Container does not get a bounded height in Flet 1.1.4.
+    root = ft.ListView(
+        controls=[],
+        expand=True,
+        padding=ft.Padding.only(top=24, left=16, right=16, bottom=48),
+        spacing=10,
+        build_controls_on_demand=False,
+    )
     safe_root = ft.SafeArea(
-        content=ft.Container(
-            content=root,
-            padding=ft.Padding.only(top=24, left=16, right=16, bottom=40),
-            expand=True,
-        ),
+        content=root,
+        expand=True,
         minimum_padding=ft.Padding.only(top=8, bottom=24),
         maintain_bottom_view_padding=True,
     )
@@ -245,7 +251,7 @@ async def main(page: ft.Page) -> None:
             controls.extend(reset_controls(accent))
 
         controls.append(label("", DIM, 4))
-        controls.append(label("v2.0.2 · offline · progress saved on this device", DIM, 11))
+        controls.append(label("v2.0.3 · offline · progress saved on this device", DIM, 11))
         controls.append(ft.Container(height=32))  # clears the Android navigation strip
         root.controls = controls
         page.update()
