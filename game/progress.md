@@ -78,6 +78,7 @@ can be added at the root later.
   Mode requirement; GitHub Actions (Ubuntu) produced the final APK instead
 - CI split-ABI build produced `NumberRush.apk` (26.2 MB, `lib/arm64-v8a` only)
 - SHA256: `c22dcc5d17de93c99eb0b4e5aca35fa7474b1ef546c30a1bad59038a0c3eea9e`
+- GitHub tree checked after push: 11 blobs, all under `game/`; remote APK is 27,502,375 bytes
 
 ## Known limitations
 
@@ -89,7 +90,7 @@ can be added at the root later.
 
 ## Next steps (ordered)
 
-1. Verify the pushed repository and both builds on GitHub.
+1. Share `NumberRush.exe` and `NumberRush.apk`; both are ready to install.
 2. Code-sign `NumberRush.exe` with an Authenticode certificate to avoid Windows
    SmartScreen/antivirus warnings when sharing.
 3. Add a release signing key for the APK so installs avoid unknown-signer warnings.
