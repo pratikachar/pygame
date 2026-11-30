@@ -64,7 +64,7 @@ can be added at the root later.
 - [x] APK checksum recorded in `NumberRush.sha256`
 - [x] Rebuilt APK as 2.0.1 (versionCode 2002) with safe-area spacing and endless-run fix
 - [x] Rebuilt APK as 2.0.2 (versionCode 2003) with bottom nav-strip clearance
-- [ ] Rebuild APK as 2.0.3 (versionCode 2004) with a real ListView scroll viewport
+- [x] Rebuilt APK as 2.0.3 (versionCode 2004) with a real ListView scroll viewport
 
 ## Verified
 
@@ -86,10 +86,10 @@ can be added at the root later.
 - Local Flet APK build reached Flutter build but stopped on Windows symlink/Developer
   Mode requirement; GitHub Actions (Ubuntu) produced the final APK instead
 - CI split-ABI build produced `NumberRush.apk` (26.2 MB, `lib/arm64-v8a` only)
-- Final APK: 26.2 MB, package `com.pratikachar.numberrush`, `versionCode=2003`,
-  `versionName=2.0.2`, `lib/arm64-v8a` only
-- SHA256: `57943a73552bf268025b88638b31f6ed62dc7697f8865983454a1af88ead096e`
-- GitHub tree checked after push: 11 blobs, all under `game/`; APK is 27,502,875 bytes
+- Final APK: 26.2 MB, package `com.pratikachar.numberrush`, `versionCode=2004`,
+  `versionName=2.0.3`, `lib/arm64-v8a` only
+- SHA256: `6c6aa254025352f780ea34283572e55577a204dd3e04927d325875692413bacb`
+- GitHub tree checked after push: 11 blobs, all under `game/`; APK is 27,502,847 bytes
 - Flet web preview reproduced the dead PLAY button (`go("run")` coroutine never awaited)
 - After the async fix, the preview PLAY tap opened the keypad with no console errors
 - First menu button now starts at y=188 in the preview, confirming top safe-area padding
