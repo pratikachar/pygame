@@ -126,7 +126,6 @@ async def main(page: ft.Page) -> None:
         await prefs.set(SAVE_KEY, json.dumps(save))
 
     async def backup() -> None:
-        await prefs.set(BACKUP_KEY, json.dumps(game.default_save()))
         await prefs.set(BACKUP_KEY, json.dumps(save))
 
     def touch_login() -> None:
@@ -481,6 +480,7 @@ async def main(page: ft.Page) -> None:
             label="Your guess",
             keyboard_type=ft.KeyboardType.NUMBER,
             input_filter=ft.InputFilter(regex_string=r"[0-9]"),
+            on_submit=submit_guess,
             width=220,
             text_size=18,
         )
@@ -591,6 +591,7 @@ async def main(page: ft.Page) -> None:
             "heat": "READY",
             "closeness": 0.0,
             "counted": 0,
+            "failed": False,
         }
         state["message"] = ""
         await persist()
@@ -598,7 +599,7 @@ async def main(page: ft.Page) -> None:
 
     async def daily_guess(e=None) -> None:
         d = state.get("daily")
-        if not d:
+        if not d or d.get("failed"):
             return
         field = state.get("guess_input")
         raw = (field.value if field else "").strip()
@@ -649,13 +650,14 @@ async def main(page: ft.Page) -> None:
         direction = "HIGHER ▲" if result["status"] == "low" else "LOWER ▼"
         d["message"] = f"{n} → {direction} · {label_text} · {rnd.left} guesses left"
         if rnd.left <= 0:
+            d["failed"] = True
             d["message"] = f"Challenge failed. It was {rnd.secret}."
         await persist()
         await render()
 
     async def daily_hint(e=None) -> None:
         d = state.get("daily")
-        if not d:
+        if not d or d.get("failed"):
             return
         if save.get("hints", 0) > 0:
             save["hints"] -= 1
@@ -685,6 +687,7 @@ async def main(page: ft.Page) -> None:
             "heat": "READY",
             "closeness": 0.0,
             "counted": 0,
+            "failed": False,
         }
         state["message"] = ""
         await persist()
@@ -717,6 +720,18 @@ async def main(page: ft.Page) -> None:
             controls.append(button("MENU", daily_menu, accent))
             return controls
 
+        if d.get("failed"):
+            controls = [
+                big("DAILY CHALLENGE", accent),
+                label(d["message"], BAD, 16),
+                label("Come back tomorrow for a fresh free number.", DIM),
+            ]
+            controls.append(button(
+                f"Retry for {game.EXTRA_DAILY_GEMS} gems (have {save['gems']})",
+                daily_retry, accent))
+            controls.append(button("MENU", daily_menu, DIM))
+            return controls
+
         rnd = d["rnd"]
         controls = [
             big("DAILY CHALLENGE", accent),
@@ -730,6 +745,7 @@ async def main(page: ft.Page) -> None:
             label="Your guess",
             keyboard_type=ft.KeyboardType.NUMBER,
             input_filter=ft.InputFilter(regex_string=r"[0-9]"),
+            on_submit=daily_guess,
             width=220,
             text_size=18,
         )

@@ -43,6 +43,12 @@ The mobile UI source is `mobile/main.py`; it reuses the rules from `game.py`.
 Progress is stored inside the app's private storage on the phone — users do not need
 to manage a save file. Java 17 and the Android SDK are required by the Flutter build;
 Flet will prompt to install missing pieces. Rebuild after changing game rules or UI.
+On Windows, Flutter may require symlink support (Developer Mode). A ready-to-copy CI
+template is in `ci/build-apk.yml` if you prefer building on Ubuntu.
+
+The included `NumberRush.apk` is the arm64-v8a build (most phones from 2017 onward).
+Verify a downloaded copy with `Get-FileHash NumberRush.apk -Algorithm SHA256`; the expected
+value is in `NumberRush.sha256`.
 
 ## Controls
 

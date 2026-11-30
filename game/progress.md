@@ -6,17 +6,20 @@ Last updated: 2026-11-30
 
 The upgraded game is complete and tested. `game.py` is the entire game; `README.md`
 covers play, monetisation, and tuning. No external dependencies. A standalone Windows
-`NumberRush.exe` is included. A Flet-based mobile UI has been added and the Android APK
-build is being produced. The repository keeps all tracked files inside this `game/`
-folder so more game folders can be added at the root later.
+`NumberRush.exe` is included. A Flet-based mobile UI and the Android APK are included.
+The repository keeps all tracked files inside this `game/` folder so more game folders
+can be added at the root later.
 
 ## Files
 
 - `game.py` — full game (config, UI, save, rules, run loop, daily, shop, stats, demo, tests)
 - `build_exe.py` — rebuilds the standalone Windows executable with PyInstaller
 - `NumberRush.exe` — shareable one-file build; no Python needed on the player's PC
+- `NumberRush.apk` — arm64-v8a Android build; installs directly on most modern phones
+- `NumberRush.sha256` — checksum for verifying the APK download
 - `mobile/main.py` — Flet mobile UI, reuses rules from `game.py`
 - `build_apk.py` — stages sources and builds the Android APK with Flet
+- `ci/build-apk.yml` — optional GitHub Actions template (copy to root when needed)
 - `README.md` — how to run, retention/monetisation notes, tuning guide
 - `progress.md` — this progress log
 - `.gitignore` — ignores runtime save, backups, build artifacts, caches, virtualenvs
@@ -47,10 +50,12 @@ folder so more game folders can be added at the root later.
 - [x] Build artifacts (`build/`, `*.spec`, `__pycache__`) ignored by Git
 - [x] Flet mobile UI authored: menu, run, keypad, hints, daily, shop, stats, reset
 - [x] Mobile save uses Flet `SharedPreferences`; no user-managed file on the phone
+- [x] Mobile daily challenge stops after a failed attempt and offers a gem retry
+- [x] Mobile guess field submits with the keyboard Enter key
 - [x] `mobile_build/` staging folder ignored by Git
-- [ ] Android APK build (local Windows build blocked by Flutter symlink requirement;
-  CI produced a 138 MB universal APK, rebuilding with split ABIs to get under GitHub's
-  100 MB file limit)
+- [x] APK CI workflow stored as a game-only template so the tracked tree stays game-only
+- [x] Android APK built via GitHub Actions (Ubuntu): arm64-v8a, 26.2 MB
+- [x] APK checksum recorded in `NumberRush.sha256`
 
 ## Verified
 
@@ -70,7 +75,9 @@ folder so more game folders can be added at the root later.
   created beside the exe, and the live `game/number_rush_save.json` was untouched
 - `python -m py_compile mobile/main.py build_apk.py game.py` — OK
 - Local Flet APK build reached Flutter build but stopped on Windows symlink/Developer
-  Mode requirement; using GitHub Actions (Ubuntu) to produce the APK instead
+  Mode requirement; GitHub Actions (Ubuntu) produced the final APK instead
+- CI split-ABI build produced `NumberRush.apk` (26.2 MB, `lib/arm64-v8a` only)
+- SHA256: `c22dcc5d17de93c99eb0b4e5aca35fa7474b1ef546c30a1bad59038a0c3eea9e`
 
 ## Known limitations
 
@@ -82,14 +89,15 @@ folder so more game folders can be added at the root later.
 
 ## Next steps (ordered)
 
-1. Finish the APK build and place `NumberRush.apk` in this folder.
+1. Verify the pushed repository and both builds on GitHub.
 2. Code-sign `NumberRush.exe` with an Authenticode certificate to avoid Windows
    SmartScreen/antivirus warnings when sharing.
-3. Decide target platform (desktop Python vs web vs mobile wrapper) and wire a real
-   server-verified payment provider; set `DEMO_PAYMENTS = False`.
-4. Add telemetry for funnel: run start, level reached, revive prompt shown/accepted,
+3. Add a release signing key for the APK so installs avoid unknown-signer warnings.
+4. Decide target platform and wire a real server-verified payment provider; set
+   `DEMO_PAYMENTS = False`.
+5. Add telemetry for funnel: run start, level reached, revive prompt shown/accepted,
    shop view, purchase. Use it to tune prices and difficulty.
-5. Add cloud save + global daily leaderboard (requires backend).
-6. Add a weekly challenge or seasonal badge set for longer retention.
-7. Optional: sound effects and richer animations for desktop builds.
-8. Playtest difficulty/economy with 5-10 users; tune `level_config()` and coin rates.
+6. Add cloud save + global daily leaderboard (requires backend).
+7. Add a weekly challenge or seasonal badge set for longer retention.
+8. Optional: sound effects and richer animations for desktop builds.
+9. Playtest difficulty/economy with 5-10 users; tune `level_config()` and coin rates.
