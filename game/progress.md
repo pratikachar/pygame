@@ -1,0 +1,64 @@
+# Progress — Number Rush 2.0
+
+Last updated: 2026-11-30
+
+## Status
+
+The upgraded game is complete and tested. `game.py` is the entire game; `README.md`
+covers play, monetisation, and tuning. No external dependencies.
+
+## Files
+
+- `game.py` — full game (config, UI, save, rules, run loop, daily, shop, stats, demo, tests)
+- `README.md` — how to run, retention/monetisation notes, tuning guide
+- `number_rush_save.json` — created at runtime; delete to reset (not committed)
+
+## Completed
+
+- [x] Endless run: 3 lives, escalating 1-50 -> 1-1000 levels, guess budgets
+- [x] Higher/lower + heat meter + narrowing range + last-guess warning
+- [x] Score, combo multiplier, perfect-read bonus guess, run summary, new-best callout
+- [x] Revive flow: token / 2 gems / 450 coins, capped at 2 per run
+- [x] Daily seeded challenge, one free attempt, paid retries, gem bonus for no hints
+- [x] Daily login streak with increasing coin reward, supporter bonus
+- [x] Economy: coins from score, gems at level 5/10/15..., hint inventory, booster
+- [x] Shop: hints, revive tokens, 2x booster, themes, gem packs, supporter pass
+- [x] 10 badges, stats screen, local top-5 hall of fame
+- [x] 5 colour themes, `--ascii` and `--no-color` fallbacks
+- [x] Robust save/load, input validation, Ctrl+C/EOF handling
+- [x] In-run escape commands: `M` main menu, `Q` save + quit (confirmed), `?` help
+- [x] Daily attempt refunded if you leave before your first guess
+- [x] Reset menu: stats-only reset or full factory reset, confirmed, with backup
+- [x] Demo mode (`--demo`) that writes no save
+- [x] Self-test (`--selftest`): 1,176 checks passed (binary search, bounds, hints, levels)
+- [x] Files organized in the `game/` folder; save lives next to `game.py`
+
+## Verified
+
+- `python -m py_compile game.py` — OK
+- `python game.py --selftest` — 1,176 checks passed
+- Demo run, menu, shop purchase, theme purchase, gem demo checkout, supporter flow,
+  daily win/loss/retry, revive flow, stats/how-to screens — all exercised without errors
+- In-run `M` (menu), `Q` (confirm/decline exit), `?` (help), and daily-leave refund
+  were tested from a temporary copy so the live save was untouched
+- Reset flow tested on a temporary save: cancel, stats-only reset (keeps purchases),
+  factory reset, and `number_rush_save.backup.json` creation
+
+## Known limitations
+
+- Payments are demo stubs by design (`DEMO_PAYMENTS = True`); no real provider.
+- Offline/local only: hall of fame and save are per-machine, no cloud sync or global
+  leaderboard.
+- No analytics/remote config; balance changes are code constants.
+- Windows-first presentation. ANSI/UTF-8 are auto-enabled, with `--ascii` fallback.
+
+## Next steps (ordered)
+
+1. Decide target platform (desktop Python vs web vs mobile wrapper) and wire a real
+   server-verified payment provider; set `DEMO_PAYMENTS = False`.
+2. Add telemetry for funnel: run start, level reached, revive prompt shown/accepted,
+   shop view, purchase. Use it to tune prices and difficulty.
+3. Add cloud save + global daily leaderboard (requires backend).
+4. Add a weekly challenge or seasonal badge set for longer retention.
+5. Optional: sound effects and richer animations for desktop builds.
+6. Playtest difficulty/economy with 5-10 users; tune `level_config()` and coin rates.

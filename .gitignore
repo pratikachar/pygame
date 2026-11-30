@@ -1,0 +1,7 @@
+__pycache__/
+*.py[cod]
+number_rush_save.json
+number_rush_save.backup.json
+.venv/
+venv/
+.env
