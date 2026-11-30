@@ -5,12 +5,16 @@ Last updated: 2026-11-30
 ## Status
 
 The upgraded game is complete and tested. `game.py` is the entire game; `README.md`
-covers play, monetisation, and tuning. No external dependencies.
+covers play, monetisation, and tuning. No external dependencies. The repository keeps
+all tracked files inside this `game/` folder so more game folders can be added at the
+root later.
 
 ## Files
 
 - `game.py` — full game (config, UI, save, rules, run loop, daily, shop, stats, demo, tests)
 - `README.md` — how to run, retention/monetisation notes, tuning guide
+- `progress.md` — this progress log
+- `.gitignore` — ignores runtime save, backups, caches, and virtualenvs
 - `number_rush_save.json` — created at runtime; delete to reset (not committed)
 
 ## Completed
@@ -32,6 +36,7 @@ covers play, monetisation, and tuning. No external dependencies.
 - [x] Demo mode (`--demo`) that writes no save
 - [x] Self-test (`--selftest`): 1,176 checks passed (binary search, bounds, hints, levels)
 - [x] Files organized in the `game/` folder; save lives next to `game.py`
+- [x] Repository pushed to GitHub with all tracked files kept inside `game/`
 
 ## Verified
 
@@ -43,6 +48,8 @@ covers play, monetisation, and tuning. No external dependencies.
   were tested from a temporary copy so the live save was untouched
 - Reset flow tested on a temporary save: cancel, stats-only reset (keeps purchases),
   factory reset, and `number_rush_save.backup.json` creation
+- Repository initialized on `main` and pushed to `origin/main`; root-level README,
+  progress log, and ignore file removed so future games get their own folders
 
 ## Known limitations
 

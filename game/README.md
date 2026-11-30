@@ -2,6 +2,9 @@
 
 A polished, single-file number guessing game built on the original `game.py` idea.
 
+Every tracked file for this game lives in this folder; the repository root is reserved
+for additional game folders.
+
 ```powershell
 cd game
 python game.py            # play
