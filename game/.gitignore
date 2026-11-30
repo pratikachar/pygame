@@ -1,4 +1,6 @@
 __pycache__/
+build/
+*.spec
 *.py[cod]
 number_rush_save.json
 number_rush_save.backup.json

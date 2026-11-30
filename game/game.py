@@ -5,6 +5,7 @@ NUMBER RUSH 2.0  --  a polished, single-file number guessing game.
 Run:      python game.py
 Demo:     python game.py --demo
 Tests:    python game.py --selftest
+Build EXE:python build_exe.py   (Windows, single-file NumberRush.exe)
 Options:  --ascii  --no-color
 
 Retention loop
@@ -38,7 +39,16 @@ from pathlib import Path
 
 APP_NAME = "NUMBER RUSH"
 VERSION = "2.0"
-SAVE_PATH = Path(__file__).resolve().with_name("number_rush_save.json")
+
+
+def _save_path() -> Path:
+    """Save beside the Python file, or beside the .exe in a PyInstaller build."""
+    if getattr(sys, "frozen", False):
+        return Path(sys.executable).resolve().parent / "number_rush_save.json"
+    return Path(__file__).resolve().with_name("number_rush_save.json")
+
+
+SAVE_PATH = _save_path()
 
 CURRENCY = "\u20b9"          # INR. Change to "$" if you prefer.
 DEMO_PAYMENTS = True         # False once a real payment provider is wired in.

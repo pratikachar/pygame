@@ -16,6 +16,19 @@ From the repository root use `python game\game.py`.
 Options: `--no-color`, `--ascii`.
 Requirements: Python 3.8+, standard library only. Windows ANSI/UTF-8 are enabled automatically.
 
+## Windows executable
+
+Build a standalone `.exe` (no Python needed on the player's computer):
+
+```powershell
+python -m pip install pyinstaller
+python build_exe.py
+```
+
+This creates `NumberRush.exe` in this folder. Share that single file; on first run it
+creates `number_rush_save.json` beside itself. Rebuild after changing `game.py`.
+The source stays dependency-free; PyInstaller is only needed to make the executable.
+
 ## Controls
 
 Inside a run or the daily challenge:
